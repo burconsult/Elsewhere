@@ -1,0 +1,1733 @@
+/* Edition II — the expanded department of the impossible. */
+.else-app {
+  --else-muted: #505e48;
+  --else-line: #b3b6ad;
+  --else-surface: #e6e4eb;
+  --else-active: #344731;
+  --else-active-ink: #f6f1df;
+  --else-chip: #d6d7cc;
+  --else-sticker: #cbd0a8;
+  --else-control: #ece7d8;
+  --else-control-edge: #b7b9a5;
+  --else-shadow: #38372b35;
+  isolation: isolate;
+  transition:
+    background-color 0.55s,
+    color 0.35s;
+}
+.else-app[data-atmosphere="dark"] {
+  --else-bg: #182327;
+  --else-ink: #e0e2d1;
+  --else-red: #e3a096;
+  --else-rule: #485553;
+  --else-paper: #25332f;
+  --else-muted: #adb9a6;
+  --else-line: #48564e;
+  --else-surface: #202e30;
+  --else-active: #ced5ac;
+  --else-active-ink: #263426;
+  --else-chip: #34433d;
+  --else-sticker: #405444;
+  --else-control: #2b3c34;
+  --else-control-edge: #5a6d57;
+  --else-shadow: #00000060;
+}
+.else-app[data-atmosphere="haze"] {
+  --else-bg: #e5d8df;
+  --else-ink: #4c3e52;
+  --else-red: #985365;
+  --else-rule: #b9a9b8;
+  --else-paper: #f2e7e6;
+  --else-muted: #665269;
+  --else-line: #b7a6b7;
+  --else-surface: #ebdfe6;
+  --else-active: #705776;
+  --else-active-ink: #f9eeee;
+  --else-chip: #d8c3d1;
+  --else-sticker: #dec8b9;
+  --else-control: #ebdcdf;
+  --else-control-edge: #b29ba8;
+  --else-shadow: #694e6635;
+}
+.else-app[data-atmosphere="wtf"] {
+  --else-bg: #d8dfad;
+  --else-ink: #343633;
+  --else-red: #7d3788;
+  --else-rule: #a1ad78;
+  --else-paper: #f0efd9;
+  --else-muted: #515c3e;
+  --else-line: #a1ad78;
+  --else-surface: #e1e6bd;
+  --else-active: #573c66;
+  --else-active-ink: #f5f0ce;
+  --else-chip: #c1ca94;
+  --else-sticker: #c8b4dc;
+  --else-control: #e7e9c3;
+  --else-control-edge: #a0ab77;
+  --else-shadow: #424d2035;
+}
+.else-header,
+.else-main,
+.else-footer,
+.else-atmosphere-bar,
+.else-dispatch {
+  position: relative;
+  z-index: 1;
+}
+.else-header,
+.else-footer {
+  border-color: var(--else-line);
+}
+.else-app
+  :is(
+    .else-header-note,
+    .else-collection-link > span,
+    .else-collection-link i,
+    .else-overline,
+    .else-intro,
+    .else-controls legend,
+    .else-fineprint,
+    .else-copy-bottom > span,
+    .else-copy-bottom > p,
+    .else-machine-caption,
+    .else-machine-under > span,
+    .else-loading,
+    .else-footer,
+    .else-coordinate,
+    .else-postcard-body > p,
+    .else-postcard-body .else-result-aside,
+    .else-receipt > span,
+    .else-note-date,
+    .else-notes > p,
+    .else-note-tech
+  ) {
+  color: var(--else-muted);
+}
+.else-collection-link > span {
+  border-color: var(--else-line);
+  background: var(--else-surface);
+  min-width: 52px;
+  text-align: center;
+}
+.else-copy-bottom > p {
+  border-color: var(--else-line);
+}
+.else-copy-bottom > button {
+  background: none;
+  padding: 8px 0 8px 7px;
+  align-self: center;
+  color: var(--else-muted);
+}
+.else-copy-bottom > button:hover {
+  color: var(--else-red);
+}
+.else-moods button {
+  border-color: var(--else-line);
+  min-height: 34px;
+}
+.else-moods button:hover {
+  background: var(--else-chip);
+}
+.else-moods button.selected {
+  background: var(--else-active);
+  color: var(--else-active-ink);
+  border-color: var(--else-active);
+}
+.else-caption-line {
+  background: var(--else-line);
+}
+.else-footer > button {
+  color: var(--else-ink);
+}
+.else-footer > span:last-child {
+  color: var(--else-muted);
+}
+.else-sticker {
+  background: var(--else-sticker);
+  color: var(--else-ink);
+  border-color: var(--else-line);
+  box-shadow: 0 2px 0 var(--else-line);
+  transition:
+    background 0.4s,
+    transform 0.5s;
+}
+.else-sticker:before {
+  border-color: var(--else-ink);
+  opacity: 0.35;
+}
+.else-note-tech,
+.else-perforation {
+  border-color: var(--else-line);
+}
+.else-window {
+  box-shadow: 0 25px 80px var(--else-shadow);
+  color: var(--else-ink);
+  border-color: var(--else-line);
+  animation: else-window-in 0.25s ease-out;
+}
+.else-window-top {
+  background: var(--else-control);
+  border-color: var(--else-line);
+}
+.else-close {
+  border-color: var(--else-control-edge);
+}
+.else-close:hover {
+  background: var(--else-chip);
+}
+.else-save {
+  background: var(--else-active);
+  color: var(--else-active-ink) !important;
+  border-color: var(--else-control-edge);
+}
+.else-save:hover {
+  background: var(--else-ink);
+  color: var(--else-bg) !important;
+}
+.else-again {
+  color: var(--else-ink) !important;
+}
+.else-app[data-atmosphere="dark"] .else-overlay {
+  background: #060e13b0;
+}
+.else-app[data-atmosphere="haze"] .else-overlay {
+  background: #70597155;
+}
+.else-app[data-atmosphere="wtf"] .else-overlay {
+  background: #34352d88;
+}
+.else-app[data-atmosphere="dark"] .else-dispense {
+  background: linear-gradient(#a35b54, #8a4944);
+  border-color: #c78b79;
+  box-shadow:
+    inset 0 1px 0 #d49483,
+    0 3px 0 #572e2d,
+    0 8px 18px #070c0b40;
+}
+.else-app[data-atmosphere="haze"] .else-dispense {
+  background: linear-gradient(#997287, #805b73);
+  border-color: #795369;
+  box-shadow:
+    inset 0 1px 0 #cfa9bf,
+    0 3px 0 #65465c,
+    0 8px 18px #704e6530;
+}
+.else-app[data-atmosphere="wtf"] .else-dispense {
+  background: linear-gradient(#8b5198, #703d80);
+  border-color: #603169;
+  box-shadow:
+    inset 0 1px 0 #bf8acd,
+    0 3px 0 #51275c,
+    0 8px 18px #4b33512b;
+}
+.else-app[data-atmosphere="wtf"] .else-sticker {
+  transform: rotate(-11deg);
+}
+.else-atmosphere-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.else-atmosphere-art i {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.else-app[data-atmosphere="haze"] .else-atmosphere-art i {
+  opacity: 0.55;
+  border-radius: 50%;
+  filter: blur(75px);
+  width: 60vw;
+  height: 50vh;
+  left: 42%;
+  top: 10%;
+  background: #f6e8ca;
+  animation: else-cloud-drift 25s ease-in-out infinite alternate;
+}
+.else-app[data-atmosphere="haze"] .else-atmosphere-art i:nth-child(2) {
+  left: -30%;
+  top: 35%;
+  width: 90vw;
+  background: #c8b4d8;
+  animation-delay: -12s;
+  opacity: 0.4;
+}
+.else-app[data-atmosphere="haze"] .else-atmosphere-art i:nth-child(3) {
+  left: 60%;
+  top: 65%;
+  background: #d6deb8;
+  opacity: 0.4;
+  animation-delay: -7s;
+}
+.else-app[data-atmosphere="dark"] .else-atmosphere-art {
+  background-image: radial-gradient(
+    circle at 78% 22%,
+    #80958d0c,
+    transparent 38%
+  );
+}
+.else-app[data-atmosphere="wtf"] .else-atmosphere-art i:first-child {
+  opacity: 0.4;
+  left: 55%;
+  top: 14%;
+  width: 42vw;
+  height: 42vw;
+  border: 1px solid #737e4560;
+  border-radius: 50%;
+  transform: rotateX(65deg) rotate(-25deg);
+}
+.else-atmosphere-bar {
+  max-width: 1480px;
+  width: calc(100% - 112px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 17px;
+  min-height: 48px;
+}
+.else-conditions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--else-muted);
+  font-size: 8px;
+  letter-spacing: 0.75px;
+}
+.else-conditions i {
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: var(--else-red);
+  box-shadow: 0 0 0 3px var(--else-chip);
+}
+.else-atmosphere-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: var(--else-surface);
+  border: 1px solid var(--else-line);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px #292b2310;
+}
+.else-atmosphere-controls > span {
+  font-size: 7px;
+  color: var(--else-muted);
+  padding: 0 10px 0 7px;
+  letter-spacing: 0.5px;
+}
+.else-atmosphere-controls > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  background: none;
+  color: var(--else-muted);
+  font-size: 9px;
+  border: 1px solid transparent;
+  min-height: 31px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.else-atmosphere-controls > button:hover {
+  color: var(--else-ink);
+  background: var(--else-chip);
+}
+.else-atmosphere-controls > button.active {
+  background: var(--else-active);
+  color: var(--else-active-ink);
+  box-shadow:
+    inset 0 1px 0 #ffffff20,
+    0 2px 4px #0000000d;
+  border-color: #ffffff10;
+}
+.else-main {
+  min-height: 785px;
+  padding-bottom: 35px;
+}
+.else-copy {
+  padding-top: 30px;
+  padding-bottom: 38px;
+}
+.else-machine-caption {
+  top: 24px;
+}
+.else-machine-under {
+  bottom: 77px;
+}
+.else-machine-shell {
+  margin-top: -5px;
+}
+.else-cabinet-deck {
+  position: absolute;
+  left: 11%;
+  right: 6%;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid var(--else-line);
+  border-radius: 4px;
+  background: var(--else-surface);
+  box-shadow:
+    inset 0 1px 0 #ffffff25,
+    0 2px 3px #35382708;
+}
+.else-cabinet-deck > button {
+  height: 34px;
+  width: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--else-ink);
+}
+.else-cabinet-deck > button:hover {
+  background: var(--else-chip);
+  border-color: var(--else-line);
+}
+.else-cabinet-deck > label {
+  flex: 1;
+  min-width: 0;
+  padding-left: 5px;
+}
+.else-cabinet-deck > label > span {
+  font-size: 6px;
+  letter-spacing: 0.9px;
+  display: block;
+  color: var(--else-muted);
+  margin-bottom: 5px;
+}
+.else-cabinet-deck select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: none;
+  color: var(--else-ink);
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+  outline-offset: 4px;
+  line-height: 1.6;
+  padding: 0 0 2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.else-cabinet-deck select:focus-visible {
+  outline: 2px solid var(--else-red);
+}
+.else-cabinet-count {
+  padding: 9px 0 9px 11px;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--else-muted);
+  border-left: 1px solid var(--else-line);
+  min-width: 42px;
+  text-align: center;
+}
+.else-sticker {
+  bottom: 147px;
+}
+.else-reset-mood {
+  font-size: 8px !important;
+  margin: 12px auto 0;
+  background: none;
+  color: var(--else-red);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.else-dispatch {
+  max-width: 1480px;
+  width: calc(100% - 112px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 26px 0 28px;
+  border-top: 1px solid var(--else-line);
+}
+.else-dispatch-title {
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 0.6px;
+  color: var(--else-muted);
+  margin-right: 10px;
+}
+.else-dispatch > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 15px;
+}
+.else-dispatch-number {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 44px;
+  font-variation-settings: "SOFT" 15;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.else-dispatch > div p {
+  font-size: 8px;
+  line-height: 1.8;
+  color: var(--else-muted);
+  margin: 0;
+}
+.else-dispatch-note {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--else-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 auto 0 0;
+}
+.else-dispatch > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  font-size: 9px !important;
+  max-width: 185px;
+  text-align: left;
+  line-height: 1.8;
+  padding: 10px 0;
+  color: var(--else-ink);
+}
+.else-dispatch > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.else-postcard-scene {
+  height: 305px;
+  border-color: var(--else-line);
+}
+.else-scene-number {
+  position: absolute;
+  top: 17px;
+  left: 21px;
+  z-index: 2;
+  color: #38433b;
+  font-size: 7px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.else-app[data-atmosphere="dark"] .else-scene-number {
+  color: #d9dfd1;
+}
+.else-scene-tools {
+  padding: 8px 18px;
+  background: var(--else-control);
+  border-bottom: 1px solid var(--else-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.else-scene-tools > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.else-scene-tools button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--else-control-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: var(--else-ink);
+  border-radius: 3px;
+}
+.else-scene-tools button:hover {
+  background: var(--else-chip);
+}
+.else-scene-tools > div > span {
+  font-size: 6px;
+  letter-spacing: 0.7px;
+  color: var(--else-muted);
+  margin-left: 8px;
+}
+.else-scene-tools .else-gravity {
+  width: auto;
+  border: 0;
+  padding: 0 3px 0 10px;
+  gap: 6px;
+  font-size: 8px;
+  white-space: nowrap;
+  color: var(--else-muted);
+}
+.else-scene-tools .else-gravity[aria-pressed="true"] {
+  color: var(--else-red);
+}
+.else-result-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.else-result-meta > button {
+  height: 29px;
+  width: 29px;
+  border: 1px solid var(--else-line);
+  border-radius: 50%;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.else-result-meta > button.is-favorite {
+  color: var(--else-red);
+  background: var(--else-chip);
+}
+.else-postcard-body h2 {
+  font-size: 38px;
+  margin-top: 8px;
+}
+.else-result .else-window-top {
+  font-size: 7px;
+}
+.else-result {
+  max-width: 655px;
+}
+.else-archive {
+  max-width: 1060px;
+}
+.else-archive-loading {
+  padding: 80px 30px;
+  text-align: center;
+  color: var(--else-muted);
+}
+.else-archive-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  padding: 31px 32px 26px;
+}
+.else-eyebrow {
+  font-size: 7px;
+  letter-spacing: 0.9px;
+  color: var(--else-muted);
+}
+.else-archive-intro h2 {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 55px;
+  font-weight: 430;
+  letter-spacing: -2.4px;
+  line-height: 1.02;
+  margin: 17px 0 16px;
+}
+.else-archive-intro h2 em {
+  font-weight: 430;
+  color: var(--else-red);
+}
+.else-archive-intro p {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--else-muted);
+  margin: 0;
+  max-width: 470px;
+}
+.else-archive-seal {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 150px;
+  flex-shrink: 0;
+  padding-top: 15px;
+}
+.else-archive-seal > strong {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -4px;
+}
+.else-archive-seal > span {
+  font-size: 7px;
+  letter-spacing: 0.7px;
+  color: var(--else-muted);
+}
+.else-archive-seal > span:last-child {
+  font-size: 6px;
+  margin-top: 2px;
+  letter-spacing: 0.2px;
+}
+.else-progress-track {
+  height: 3px;
+  width: 104px;
+  background: var(--else-chip);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.else-progress-track > i {
+  height: 100%;
+  display: block;
+  background: var(--else-red);
+  transition: width 0.4s;
+}
+.else-archive-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 32px 17px;
+}
+.else-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--else-line);
+  padding: 0 13px;
+  height: 42px;
+  flex: 1;
+  background: var(--else-control);
+  color: var(--else-muted);
+  min-width: 0;
+  border-radius: 3px;
+}
+.else-search input {
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--else-ink);
+  font-size: 10px;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+.else-search:focus-within {
+  outline: 2px solid var(--else-red);
+  outline-offset: 2px;
+}
+.else-search input::placeholder {
+  color: var(--else-muted);
+  opacity: 1;
+}
+.else-search > button {
+  background: none;
+  display: flex;
+  padding: 5px;
+  color: var(--else-muted);
+}
+.else-archive-toolbar > select {
+  font-family: inherit;
+  font-size: 9px;
+  max-width: 240px;
+  width: 35%;
+  color: var(--else-ink);
+  background: var(--else-control);
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  height: 42px;
+  padding: 8px 10px;
+}
+.else-archive-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 32px 14px;
+  border-bottom: 1px solid var(--else-line);
+  color: var(--else-muted);
+}
+.else-archive-tabs > button {
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 0;
+  background: none;
+  border-bottom: 1px solid transparent;
+}
+.else-archive-tabs > button.active {
+  color: var(--else-ink);
+  border-color: var(--else-red);
+}
+.else-archive-tabs > span {
+  font-size: 7px;
+  letter-spacing: 0.8px;
+  margin-left: auto;
+}
+.else-specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 24px 32px;
+}
+.else-specimen {
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  background: var(--else-control);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.else-specimen.found:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px var(--else-shadow);
+}
+.else-specimen-open {
+  display: block;
+  width: 100%;
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: var(--else-ink) !important;
+}
+.else-app .else-specimen-open:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.else-specimen-open:focus-visible {
+  outline-offset: -3px !important;
+  outline-width: 3px !important;
+}
+.else-specimen-image {
+  height: auto;
+  aspect-ratio: 1.28;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.else-specimen-image > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+.else-specimen.unfound .else-specimen-image > img {
+  filter: saturate(0.6);
+  opacity: 0.82;
+}
+.else-specimen-placeholder {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-style: italic;
+  font-size: 68px;
+  opacity: 0.25;
+  color: #344731;
+}
+.else-specimen-id {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #344731;
+}
+.else-found-mark {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1eedecf;
+  color: #35472f;
+  border: 1px solid #8e9f7d50;
+}
+.else-specimen.found .else-found-mark {
+  background: #35472f;
+  color: #edf0dd;
+}
+.else-specimen-text {
+  padding: 13px 12px 12px;
+}
+.else-specimen-text > span {
+  font-size: 6px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--else-muted);
+  line-height: 1.7;
+  display: block;
+}
+.else-specimen-text h3 {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  margin: 8px 0 13px;
+  min-height: 49px;
+}
+.else-specimen-text > small {
+  font-size: 6px;
+  letter-spacing: 0.3px;
+  color: var(--else-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 14px;
+  gap: 6px;
+}
+.else-card-star {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  height: 25px;
+  width: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f0e0d9;
+  color: #384b31 !important;
+  border: 1px solid #b0b99e;
+  border-radius: 50%;
+}
+.else-card-star.is-favorite {
+  background: #e4c990;
+  color: #73482e !important;
+}
+.else-load-more {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: center;
+  background: var(--else-control);
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  font-size: 10px !important;
+  padding: 14px 20px;
+  margin: 0 auto 28px;
+  color: var(--else-ink);
+}
+.else-load-more:hover {
+  background: var(--else-chip);
+}
+.else-archive-empty {
+  text-align: center;
+  padding: 55px 24px 65px;
+  color: var(--else-muted);
+}
+.else-archive-empty > span {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 38px;
+  color: var(--else-ink);
+  letter-spacing: -1px;
+}
+.else-archive-empty > p {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.else-archive-empty > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  font-size: 9px !important;
+  margin: 18px auto 0;
+  color: var(--else-red);
+}
+.else-archive-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 32px;
+  border-top: 1px solid var(--else-line);
+}
+.else-archive-tools > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.else-archive-tools button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  font-size: 8px;
+  color: var(--else-muted);
+  padding: 5px 0;
+  line-height: 1.7;
+}
+.else-archive-tools button:hover {
+  color: var(--else-red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.else-archive-tools .else-back-machine {
+  color: var(--else-ink);
+}
+.else-archive-notice {
+  font-size: 7px;
+  color: var(--else-muted);
+  padding: 0 32px 22px;
+  margin: 0;
+  line-height: 1.9;
+}
+.else-reset {
+  border-top: 1px dashed var(--else-line);
+  padding: 16px 32px 19px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.else-reset > span {
+  font-size: 8px;
+  color: var(--else-muted);
+}
+.else-reset > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  background: none;
+  color: var(--else-muted);
+  font-size: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.else-reset > button:hover {
+  color: var(--else-red);
+}
+@keyframes else-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes else-cloud-drift {
+  from {
+    transform: translate(-4%, 0) scale(1);
+  }
+  to {
+    transform: translate(10%, 5%) scale(1.15);
+  }
+}
+@media (min-width: 1600px) {
+  .else-main {
+    min-height: 850px;
+  }
+  .else-machine-caption {
+    top: 24px;
+  }
+  .else-machine-under {
+    bottom: 77px;
+  }
+  .else-sticker {
+    bottom: 154px;
+  }
+}
+@media (max-width: 1200px) {
+  .else-atmosphere-bar,
+  .else-dispatch {
+    width: calc(100% - 80px);
+  }
+  .else-main {
+    min-height: 735px;
+  }
+  .else-copy {
+    padding-top: 20px;
+  }
+  .else-machine-under {
+    bottom: 82px;
+  }
+  .else-machine-caption {
+    top: 24px;
+  }
+  .else-sticker {
+    bottom: 150px;
+  }
+  .else-cabinet-deck {
+    left: 8%;
+    right: 4%;
+    bottom: 7px;
+  }
+  .else-dispatch {
+    gap: 23px;
+    padding-block: 24px;
+  }
+  .else-dispatch-title {
+    font-size: 7px;
+    margin: 0;
+  }
+  .else-dispatch > div {
+    gap: 9px;
+    padding: 0;
+  }
+  .else-dispatch > div p {
+    font-size: 7px;
+  }
+  .else-dispatch-number {
+    font-size: 40px;
+  }
+  .else-dispatch-note {
+    font-size: 12px;
+  }
+  .else-dispatch > button {
+    font-size: 8px !important;
+    max-width: 155px;
+    gap: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .else-atmosphere-bar,
+  .else-dispatch {
+    width: calc(100% - 48px);
+  }
+  .else-atmosphere-bar {
+    padding-top: 13px;
+    min-height: 45px;
+  }
+  .else-conditions {
+    font-size: 6px;
+    gap: 7px;
+    letter-spacing: 0.4px;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 6px;
+    padding-inline: 6px;
+  }
+  .else-atmosphere-controls > button {
+    padding: 6px 8px;
+    font-size: 8px;
+    gap: 5px;
+  }
+  .else-atmosphere-controls > button > svg {
+    width: 12px;
+  }
+  .else-main {
+    min-height: 700px;
+  }
+  .else-machine-under {
+    bottom: 83px;
+  }
+  .else-cabinet-deck {
+    left: 7%;
+    right: 1%;
+    gap: 3px;
+    padding: 8px;
+  }
+  .else-cabinet-deck select {
+    font-size: 7px;
+  }
+  .else-cabinet-deck > label > span {
+    font-size: 5px;
+  }
+  .else-cabinet-count {
+    font-size: 8px;
+    min-width: 35px;
+    padding-left: 7px;
+  }
+  .else-cabinet-deck > button {
+    width: 23px;
+  }
+  .else-copy-bottom {
+    gap: 9px;
+  }
+  .else-copy-bottom > span {
+    font-size: 6px;
+  }
+  .else-copy-bottom > p {
+    font-size: 6px;
+  }
+  .else-copy-bottom > button {
+    padding-left: 2px;
+  }
+  .else-dispatch {
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .else-dispatch-title {
+    font-size: 7px;
+  }
+  .else-dispatch-note {
+    display: none;
+  }
+  .else-dispatch > button {
+    max-width: 160px;
+  }
+  .else-specimen-grid {
+    gap: 10px;
+    padding-inline: 24px;
+  }
+  .else-archive-intro,
+  .else-archive-toolbar,
+  .else-archive-tabs,
+  .else-archive-tools {
+    padding-inline: 24px;
+  }
+  .else-archive-intro h2 {
+    font-size: 47px;
+  }
+  .else-archive-intro {
+    gap: 20px;
+  }
+  .else-archive-seal {
+    width: 115px;
+  }
+  .else-specimen-text {
+    padding: 11px 9px;
+  }
+  .else-specimen-text h3 {
+    font-size: 20px;
+    min-height: 46px;
+  }
+  .else-specimen-text > span {
+    font-size: 5px;
+  }
+  .else-specimen-text > small {
+    font-size: 5px;
+  }
+  .else-archive-notice,
+  .else-reset {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .else-atmosphere-bar,
+  .else-dispatch {
+    width: calc(100% - 40px);
+  }
+  .else-atmosphere-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 13px;
+    padding-top: 16px;
+    min-height: 76px;
+  }
+  .else-conditions {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+    padding-left: 3px;
+    gap: 8px;
+  }
+  .else-atmosphere-controls {
+    width: 100%;
+    padding: 3px;
+    gap: 3px;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 5px;
+    line-height: 1.7;
+    max-width: 57px;
+    padding: 0 4px 0 5px;
+    letter-spacing: 0.3px;
+  }
+  .else-atmosphere-controls > button {
+    flex: 1;
+    justify-content: center;
+    gap: 5px;
+    font-size: 8px;
+    padding: 7px 5px;
+    min-height: 33px;
+  }
+  .else-atmosphere-controls > button > svg {
+    width: 12px;
+    height: 12px;
+  }
+  .else-overline {
+    margin-top: 23px;
+    font-size: 7px;
+  }
+  .else-main {
+    padding-bottom: 0;
+    min-height: 0;
+  }
+  .else-copy {
+    display: contents;
+  }
+  .else-copy h1 {
+    font-size: 77px;
+  }
+  .else-intro {
+    margin-top: 20px;
+  }
+  .else-machine-stage {
+    margin-top: -6px;
+    margin-bottom: 0;
+    min-height: 587px;
+  }
+  .else-machine-shell {
+    height: 530px;
+    margin-top: 0;
+    margin-bottom: 42px;
+  }
+  .else-machine-caption {
+    top: 26px;
+    font-size: 6px;
+  }
+  .else-caption-line {
+    max-width: 50px;
+    min-width: 20px;
+    flex: 1;
+  }
+  .else-machine-under {
+    bottom: 76px;
+    left: 25px;
+    right: 23px;
+  }
+  .else-sticker {
+    bottom: 149px;
+    right: 21px;
+  }
+  .else-cabinet-deck {
+    bottom: 3px;
+    left: 20px;
+    right: 20px;
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .else-cabinet-deck > label > span {
+    font-size: 6px;
+    margin-bottom: 4px;
+  }
+  .else-cabinet-deck select {
+    font-size: 8px;
+  }
+  .else-cabinet-deck > button {
+    width: 24px;
+  }
+  .else-cabinet-count {
+    font-size: 9px;
+    padding-left: 10px;
+    min-width: 38px;
+  }
+  .else-controls {
+    margin-top: 22px;
+  }
+  .else-moods button {
+    font-size: 7px;
+    min-height: 35px;
+    padding: 10px 8px;
+  }
+  .else-fineprint {
+    font-size: 7px;
+  }
+  .else-copy-bottom {
+    margin-top: 23px;
+    margin-bottom: 30px;
+    gap: 11px;
+  }
+  .else-copy-bottom > span {
+    font-size: 7px;
+  }
+  .else-copy-bottom > p {
+    font-size: 6px;
+    line-height: 1.9;
+    padding-left: 11px;
+  }
+  .else-copy-bottom > button {
+    padding: 7px 0 7px 7px;
+    margin-left: auto;
+  }
+  .else-dispatch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 15px;
+    padding: 25px 0;
+  }
+  .else-dispatch-title {
+    grid-column: 1/-1;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+    line-height: 1.9;
+  }
+  .else-dispatch-title > br {
+    display: none;
+  }
+  .else-dispatch-title > br:after {
+    content: " ";
+  }
+  .else-dispatch > div {
+    gap: 12px;
+  }
+  .else-dispatch-number {
+    font-size: 46px;
+  }
+  .else-dispatch > div p {
+    font-size: 7px;
+    line-height: 1.8;
+  }
+  .else-dispatch > button {
+    max-width: none;
+    font-size: 9px !important;
+    grid-column: 1/-1;
+    justify-content: space-between;
+    padding: 4px 0 0;
+  }
+  .else-footer {
+    font-size: 6px;
+  }
+  .else-footer > span:last-child {
+    font-size: 6px;
+  }
+  .else-result {
+    max-width: 655px;
+  }
+  .else-postcard-scene {
+    height: 250px;
+  }
+  .else-scene-number {
+    top: 13px;
+    left: 16px;
+    font-size: 6px;
+  }
+  .else-scene-tools {
+    padding: 7px 12px;
+    gap: 7px;
+  }
+  .else-scene-tools > div {
+    gap: 3px;
+  }
+  .else-scene-tools button {
+    height: 28px;
+    width: 27px;
+  }
+  .else-scene-tools > div > span {
+    font-size: 5px;
+    letter-spacing: 0.2px;
+    margin-left: 5px;
+    max-width: 65px;
+    line-height: 1.6;
+  }
+  .else-scene-tools .else-gravity {
+    font-size: 7px;
+    gap: 5px;
+    padding-left: 4px;
+  }
+  .else-postcard-body h2 {
+    font-size: 33px;
+    line-height: 1.1;
+  }
+  .else-result-meta {
+    gap: 8px;
+  }
+  .else-coordinate {
+    font-size: 6px;
+    letter-spacing: 0.2px;
+  }
+  .else-result-meta > button {
+    height: 27px;
+    width: 27px;
+  }
+  .else-archive-intro {
+    padding: 25px 18px 22px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .else-eyebrow {
+    font-size: 5px;
+    letter-spacing: 0.4px;
+    line-height: 1.8;
+    display: block;
+  }
+  .else-archive-intro h2 {
+    font-size: 38px;
+    letter-spacing: -1.6px;
+    margin: 14px 0 15px;
+  }
+  .else-archive-intro p {
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 220px;
+  }
+  .else-archive-seal {
+    width: 74px;
+    padding-top: 34px;
+    gap: 7px;
+  }
+  .else-archive-seal > strong {
+    font-size: 49px;
+    letter-spacing: -2px;
+  }
+  .else-archive-seal > span {
+    font-size: 5px;
+    letter-spacing: 0.4px;
+  }
+  .else-archive-seal > span:last-child {
+    font-size: 4px;
+    letter-spacing: 0;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .else-progress-track {
+    width: 64px;
+    height: 3px;
+  }
+  .else-archive-toolbar {
+    padding: 0 18px 15px;
+    flex-direction: column;
+    gap: 9px;
+    align-items: stretch;
+  }
+  .else-search {
+    width: 100%;
+    min-height: 40px;
+    flex: auto;
+    gap: 9px;
+    padding-inline: 11px;
+  }
+  .else-search input {
+    font-size: 9px;
+  }
+  .else-search > svg {
+    width: 14px;
+  }
+  .else-archive-toolbar > select {
+    width: 100%;
+    max-width: none;
+    font-size: 8px;
+    height: 35px;
+    padding-inline: 9px;
+  }
+  .else-archive-tabs {
+    padding: 0 18px 11px;
+    gap: 15px;
+  }
+  .else-archive-tabs > button {
+    font-size: 8px;
+    gap: 4px;
+  }
+  .else-archive-tabs > button > svg {
+    width: 11px;
+  }
+  .else-archive-tabs > span {
+    font-size: 5px;
+    letter-spacing: 0.1px;
+  }
+  .else-specimen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 17px 18px 22px;
+    gap: 11px;
+  }
+  .else-specimen-text {
+    padding: 11px 10px;
+  }
+  .else-specimen-text > span {
+    font-size: 5px;
+    letter-spacing: 0.25px;
+  }
+  .else-specimen-text h3 {
+    font-size: 22px;
+    min-height: 50px;
+    line-height: 1.08;
+    margin: 8px 0 12px;
+    letter-spacing: -0.6px;
+  }
+  .else-specimen-text > small {
+    font-size: 5px;
+    letter-spacing: 0.1px;
+    line-height: 1.6;
+  }
+  .else-specimen-id {
+    font-size: 6px;
+    top: 9px;
+    left: 9px;
+  }
+  .else-found-mark {
+    height: 18px;
+    width: 18px;
+    bottom: 7px;
+    right: 7px;
+  }
+  .else-card-star {
+    height: 23px;
+    width: 23px;
+    top: 6px;
+    right: 6px;
+  }
+  .else-card-star > svg {
+    width: 11px;
+  }
+  .else-load-more {
+    font-size: 8px !important;
+    padding: 12px 14px;
+    gap: 10px;
+    max-width: calc(100% - 36px);
+    margin-bottom: 23px;
+  }
+  .else-archive-tools {
+    padding: 17px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+  .else-archive-tools > div {
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+  }
+  .else-archive-tools button {
+    font-size: 8px;
+    gap: 6px;
+  }
+  .else-archive-tools .else-back-machine {
+    align-self: flex-end;
+    font-size: 9px;
+  }
+  .else-archive-notice {
+    padding: 0 18px 20px;
+    font-size: 6px;
+    line-height: 1.9;
+  }
+  .else-reset {
+    padding: 13px 18px 17px;
+    gap: 15px;
+  }
+  .else-reset > span {
+    font-size: 7px;
+    line-height: 1.7;
+    width: 100%;
+  }
+  .else-reset > button {
+    font-size: 7px;
+  }
+  .else-archive-empty {
+    padding: 40px 20px 45px;
+  }
+  .else-archive-empty > span {
+    font-size: 32px;
+  }
+  .else-archive-empty > p {
+    font-size: 13px;
+  }
+  .else-archive-empty > button {
+    font-size: 8px !important;
+  }
+}
+@media (max-width: 360px) {
+  .else-atmosphere-bar,
+  .else-dispatch {
+    width: calc(100% - 32px);
+  }
+  .else-copy h1 {
+    font-size: 68px;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 4px;
+    max-width: 43px;
+    padding: 0 2px;
+  }
+  .else-atmosphere-controls > button {
+    font-size: 7px;
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .else-atmosphere-controls > button > svg {
+    width: 11px;
+  }
+  .else-machine-stage {
+    min-height: 534px;
+  }
+  .else-machine-shell {
+    height: 480px;
+  }
+  .else-sticker {
+    width: 71px;
+    height: 71px;
+    right: 17px;
+    bottom: 149px;
+  }
+  .else-cabinet-deck {
+    left: 16px;
+    right: 16px;
+    padding-inline: 8px;
+  }
+  .else-cabinet-deck select {
+    font-size: 7px;
+  }
+  .else-cabinet-deck > label > span {
+    font-size: 5px;
+  }
+  .else-cabinet-deck > button {
+    width: 20px;
+  }
+  .else-cabinet-count {
+    min-width: 32px;
+    font-size: 8px;
+    padding-left: 7px;
+  }
+  .else-copy-bottom > p {
+    font-size: 5px;
+  }
+  .else-copy-bottom > span {
+    font-size: 6px;
+  }
+  .else-moods button {
+    font-size: 6px;
+    padding-inline: 6px;
+  }
+  .else-specimen-grid {
+    padding-inline: 13px;
+    gap: 9px;
+  }
+  .else-archive-intro {
+    padding-inline: 15px;
+    gap: 8px;
+  }
+  .else-archive-intro h2 {
+    font-size: 33px;
+    letter-spacing: -1.3px;
+  }
+  .else-archive-seal {
+    width: 62px;
+  }
+  .else-specimen-text h3 {
+    font-size: 20px;
+  }
+  .else-specimen-text > span {
+    font-size: 4px;
+  }
+  .else-specimen-text > small {
+    font-size: 4px;
+  }
+  .else-scene-tools > div > span {
+    display: none;
+  }
+  .else-archive-tabs {
+    gap: 11px;
+  }
+  .else-archive-tabs > button {
+    font-size: 7px;
+  }
+  .else-archive-tabs > span {
+    font-size: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .else-app,
+  .else-app *,
+  .else-app *:before,
+  .else-app *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

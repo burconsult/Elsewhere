@@ -1,0 +1,1054 @@
+/* Edition III — controlled atmospheric incidents and unreasonably good copies. */
+.else-app {
+  --edition-ink: var(--else-muted);
+  --edition-paper: var(--else-chip);
+}
+.edition-studio {
+  --edition-ink: #4d6244;
+  --edition-paper: #e3e6d2;
+  --edition-glow: #73885a30;
+}
+.edition-afterglow {
+  --edition-ink: #704b82;
+  --edition-paper: #e5d8ed;
+  --edition-glow: #b190d34d;
+}
+.edition-holographic {
+  --edition-ink: #326d72;
+  --edition-paper: #d2e5df;
+  --edition-glow: #80cdb966;
+}
+.edition-auric {
+  --edition-ink: #805a19;
+  --edition-paper: #eee0b5;
+  --edition-glow: #dbb25a66;
+}
+.edition-japan {
+  --edition-ink: #345889;
+  --edition-paper: #dde5ee;
+  --edition-glow: #9cb5d65c;
+}
+.edition-singular {
+  --edition-ink: #754491;
+  --edition-paper: #e1d5e9;
+  --edition-glow: #ae8ac166;
+}
+.else-ambient-particles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+}
+.else-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 78;
+  contain: strict;
+}
+.else-celebration-toast {
+  position: fixed;
+  bottom: 27px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--else-line);
+  border-radius: 4px;
+  max-width: calc(100vw - 30px);
+  background: var(--else-paper);
+  color: var(--else-ink);
+  padding: 13px 18px;
+  font-size: 9px;
+  line-height: 1.7;
+  box-shadow: 0 8px 30px var(--else-shadow);
+  text-align: center;
+  pointer-events: none;
+  animation: else-toast-in 0.3s ease-out;
+}
+.else-celebration-toast > span {
+  font-size: 19px;
+  color: var(--else-red);
+  flex-shrink: 0;
+}
+.else-conditions-group {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  min-width: 0;
+}
+.else-effects-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.else-party-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  background: var(--else-surface);
+  font-size: 8px !important;
+  color: var(--else-ink);
+  padding: 8px 9px;
+  min-height: 32px;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.else-party-button:hover {
+  background: var(--else-chip);
+  transform: translateY(-1px);
+}
+.else-party-button:active {
+  transform: translateY(1px);
+}
+.else-effects-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  font-size: 6px !important;
+  letter-spacing: 0.3px;
+  color: var(--else-muted);
+  padding: 8px 0;
+  white-space: nowrap;
+  min-height: 32px;
+}
+.else-app .else-effects-toggle:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.else-effects-toggle:hover:not(:disabled) {
+  color: var(--else-red);
+}
+.else-app[data-effects="paused"] .else-atmosphere-art i {
+  animation-play-state: paused !important;
+}
+.else-app[data-atmosphere="haze"] .else-atmosphere-art i {
+  opacity: 0.25;
+}
+.else-footer .else-edition-desk-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Space Mono", monospace !important;
+  font-style: normal;
+  font-size: 8px !important;
+}
+.else-footer .else-edition-desk-link > svg:first-child {
+  width: 12px;
+}
+.else-pressing-band {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  min-height: 24px;
+}
+.else-edition-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--edition-ink) 35%, transparent);
+  border-radius: 2px;
+  background: var(--edition-paper);
+  color: var(--edition-ink) !important;
+  font-family: "Space Mono", monospace;
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 0.65px;
+  line-height: 1.5;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+.else-pressing-band > span:nth-child(2) {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--else-muted);
+}
+.else-pressing-band > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  margin-left: auto;
+  padding: 5px;
+  color: var(--else-muted);
+}
+.else-pressing-band > button:hover {
+  color: var(--else-red);
+}
+.else-proof-notice {
+  font-family: "Space Mono", monospace !important;
+  font-size: 8px !important;
+  line-height: 1.8 !important;
+  border: 1px dashed var(--else-line);
+  padding: 10px 12px;
+  margin-bottom: 15px !important;
+  background: var(--else-control);
+  color: var(--else-muted) !important;
+}
+.else-japanese-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+  color: var(--else-ink);
+  line-height: 1.8;
+  margin: 9px 0 11px;
+}
+.else-copy-certificate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0 4px;
+  padding: 16px;
+  background: var(--else-control);
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.else-copy-certificate > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  position: relative;
+  min-width: 0;
+}
+.else-copy-certificate > div > span {
+  font-size: 6px;
+  letter-spacing: 0.55px;
+  line-height: 1.7;
+  color: var(--else-muted);
+}
+.else-copy-certificate > div > strong {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  font-weight: 450;
+  color: var(--else-ink);
+}
+.else-copy-certificate > div > small {
+  font-size: 6px;
+  line-height: 1.6;
+  color: var(--else-muted);
+  letter-spacing: 0.25px;
+  overflow-wrap: anywhere;
+}
+.else-certificate-seal {
+  height: 52px;
+  width: 52px;
+  border: 1px solid var(--else-line);
+  outline: 1px dashed var(--else-line);
+  outline-offset: -5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--edition-paper);
+  color: var(--edition-ink);
+  font-family: "Fraunces Variable", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 27px;
+  font-style: italic;
+  transform: rotate(-8deg);
+  position: relative;
+  box-shadow: 0 2px 5px var(--else-shadow);
+}
+.edition-japan .else-certificate-seal {
+  font-family: "Hiragino Mincho ProN", serif;
+  font-style: normal;
+  font-size: 25px;
+  transform: rotate(-4deg);
+  border-radius: 3px;
+  width: 45px;
+  height: 56px;
+  outline-style: solid;
+}
+.edition-singular .else-certificate-seal {
+  font-size: 20px;
+  font-style: normal;
+  letter-spacing: -1px;
+}
+.else-copy-certificate > button {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--else-line);
+  background: var(--else-paper);
+  color: var(--else-muted);
+  position: relative;
+}
+.else-copy-certificate > button:hover {
+  color: var(--else-red);
+  background: var(--else-chip);
+}
+.edition-afterglow .else-copy-certificate:before,
+.edition-holographic .else-copy-certificate:before,
+.edition-singular .else-copy-certificate:before {
+  content: "";
+  position: absolute;
+  inset: -80% -30%;
+  background: conic-gradient(
+    from 45deg,
+    transparent,
+    #c5d7b21e,
+    #bb9bdc33,
+    #9dcecb3a,
+    #e7c78a2b,
+    transparent
+  );
+  z-index: -1;
+  transform: rotate(-15deg);
+  animation: else-foil-breathe 12s ease-in-out infinite alternate;
+}
+.else-result.edition-auric,
+.else-result.edition-japan,
+.else-result.edition-singular {
+  border-color: var(--edition-ink);
+  box-shadow:
+    0 25px 80px var(--else-shadow),
+    0 0 0 3px var(--edition-glow);
+}
+.else-result.edition-holographic .else-window-top,
+.else-result.edition-singular .else-window-top {
+  background: linear-gradient(
+    100deg,
+    var(--else-control),
+    color-mix(in srgb, var(--else-control), var(--edition-paper) 35%),
+    var(--else-control)
+  );
+}
+.else-result.edition-japan .else-window-top {
+  border-bottom: 2px solid #6c85a3;
+}
+.else-result.edition-auric .else-window-top {
+  border-bottom: 2px solid #bc9b59;
+}
+.else-result .else-perforation {
+  margin-top: 23px;
+  margin-bottom: 19px;
+}
+.else-result .else-postcard-body {
+  padding-top: 20px;
+}
+.else-postcard-frame.edition-singular .else-postcard-scene:after,
+.else-postcard-frame.edition-holographic .else-postcard-scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #ffffff0c 44%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+.else-card-edition {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  color: var(--else-muted) !important;
+  font-size: 6px !important;
+  letter-spacing: 0.25px;
+  margin: 0 0 11px;
+  min-height: 12px;
+  line-height: 1.6;
+}
+.else-card-edition > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--edition-ink);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.else-specimen.found:not(.edition-studio) {
+  border-color: color-mix(in srgb, var(--edition-ink) 40%, var(--else-line));
+}
+.else-specimen.found.edition-singular {
+  box-shadow: 0 0 0 2px var(--edition-glow);
+}
+.else-specimen.found.edition-japan .else-specimen-image {
+  border-bottom: 2px solid #8da3bc;
+}
+.else-archive-toolbar .else-finish-filter {
+  max-width: 180px;
+  width: 25%;
+  font-size: 8px;
+}
+.else-edition-desk {
+  max-width: 1000px;
+}
+.else-desk-intro {
+  padding: 32px 32px 23px;
+  position: relative;
+}
+.else-desk-intro h2 {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 65px;
+  font-weight: 430;
+  letter-spacing: -2.8px;
+  line-height: 0.99;
+  margin: 19px 0 20px;
+}
+.else-desk-intro h2 em {
+  color: var(--else-red);
+  font-weight: 430;
+}
+.else-desk-intro > p {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--else-muted);
+  max-width: 480px;
+  margin: 0;
+}
+.else-desk-passport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0 0;
+  margin-top: 22px;
+  border-top: 1px solid var(--else-line);
+  font-size: 7px;
+  letter-spacing: 0.65px;
+  color: var(--else-muted);
+}
+.else-exhibition-picker {
+  padding: 19px 32px 20px;
+  background: var(--else-control);
+  border-block: 1px solid var(--else-line);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 12px 25px;
+  align-items: center;
+}
+.else-exhibition-picker > label {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--else-muted);
+}
+.else-exhibition-picker > select {
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--else-ink);
+  background: var(--else-paper);
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 10px;
+}
+.else-exhibition-picker > p {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--else-muted);
+  grid-column: 1/-1;
+  margin: 0;
+}
+.else-edition-grid {
+  padding: 24px 32px 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.else-edition-card {
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--else-control);
+  display: flex;
+  flex-direction: column;
+}
+.else-finish-picture {
+  aspect-ratio: 1.28;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.else-finish-picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.else-finish-picture > span:not(.else-edition-chip) {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 60px;
+  color: var(--edition-ink);
+  opacity: 0.3;
+}
+.else-finish-picture > .else-edition-chip {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 6px;
+  letter-spacing: 0.45px;
+  padding: 5px 6px;
+  box-shadow: 0 2px 5px #202b2215;
+}
+.else-finish-description {
+  padding: 17px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.else-finish-description h3 {
+  font-family: "Fraunces Variable", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 25px;
+  font-weight: 450;
+  letter-spacing: -0.8px;
+  line-height: 1.06;
+  margin: 0 0 12px;
+}
+.else-finish-description h3[lang="ja"] {
+  font-size: 22px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+.else-finish-description > p {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--else-muted);
+  margin: 0 0 19px;
+  flex: 1;
+}
+.else-finish-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 6px;
+  line-height: 1.6;
+  letter-spacing: 0.4px;
+  color: var(--else-muted);
+  border-top: 1px dashed var(--else-line);
+  padding-top: 12px;
+  margin-bottom: 15px;
+}
+.else-finish-description > button {
+  background: var(--else-paper);
+  color: var(--else-ink);
+  border: 1px solid var(--else-line);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  font-size: 8px;
+  min-height: 37px;
+}
+.else-finish-description > button:hover {
+  background: var(--else-chip);
+  color: var(--else-red);
+}
+.else-edition-fineprint {
+  padding: 25px 32px 30px;
+  border-top: 1px solid var(--else-line);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--else-muted);
+}
+.else-edition-fineprint > svg {
+  margin-top: 3px;
+}
+.else-edition-fineprint strong {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 23px;
+  font-weight: 450;
+  letter-spacing: -0.6px;
+  color: var(--else-ink);
+  line-height: 1.3;
+}
+.else-edition-fineprint p {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 11px 0 0;
+}
+.else-app[data-atmosphere="dark"] .else-edition-chip {
+  filter: brightness(1.1);
+}
+.else-app[data-atmosphere="dark"] .else-card-edition > i {
+  background: var(--edition-paper);
+}
+@keyframes else-foil-breathe {
+  from {
+    transform: translateX(-9%) rotate(-15deg);
+  }
+  to {
+    transform: translateX(10%) rotate(15deg);
+  }
+}
+@keyframes else-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-width: 1200px) {
+  .else-conditions-group {
+    gap: 12px;
+  }
+  .else-conditions-group > .else-conditions {
+    font-size: 6px;
+    letter-spacing: 0.2px;
+  }
+  .else-party-button {
+    font-size: 7px !important;
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  .else-effects-controls {
+    gap: 8px;
+  }
+  .else-effects-toggle {
+    font-size: 5px !important;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 6px;
+    padding-inline: 7px;
+  }
+  .else-atmosphere-controls > button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .else-conditions-group {
+    gap: 10px;
+  }
+  .else-conditions-group > .else-conditions {
+    display: none;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 5px;
+    letter-spacing: 0.25px;
+    padding-inline: 4px;
+  }
+  .else-atmosphere-controls > button {
+    font-size: 7px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .else-party-button {
+    font-size: 7px !important;
+  }
+  .else-effects-toggle {
+    font-size: 5px !important;
+    gap: 4px;
+  }
+  .else-atmosphere-bar {
+    gap: 12px;
+  }
+  .else-edition-grid {
+    gap: 12px;
+    padding-inline: 24px;
+  }
+  .else-finish-description {
+    padding: 15px 12px;
+  }
+  .else-finish-description h3 {
+    font-size: 22px;
+  }
+  .else-finish-description > p {
+    font-size: 12px;
+  }
+  .else-finish-description > button {
+    font-size: 7px;
+    padding-inline: 8px;
+  }
+  .else-desk-intro {
+    padding-inline: 24px;
+  }
+  .else-exhibition-picker {
+    padding-inline: 24px;
+  }
+  .else-edition-fineprint {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .else-atmosphere-bar {
+    gap: 13px;
+  }
+  .else-conditions-group {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .else-conditions-group > .else-conditions {
+    display: flex;
+    font-size: 5px;
+    letter-spacing: 0.2px;
+    gap: 6px;
+    max-width: 125px;
+    line-height: 1.8;
+  }
+  .else-effects-controls {
+    gap: 8px;
+  }
+  .else-party-button {
+    padding: 6px 7px;
+    min-height: 29px;
+    font-size: 6px !important;
+    gap: 5px;
+  }
+  .else-party-button > svg {
+    width: 11px;
+  }
+  .else-party-button > span {
+    max-width: 64px;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .else-effects-toggle {
+    font-size: 5px !important;
+    gap: 4px;
+    min-height: 29px;
+  }
+  .else-effects-toggle > span {
+    max-width: 45px;
+    line-height: 1.6;
+    white-space: normal;
+    text-align: left;
+  }
+  .else-effects-toggle > svg {
+    width: 10px;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 5px;
+    padding-inline: 4px;
+  }
+  .else-atmosphere-controls > button {
+    font-size: 8px;
+    padding: 7px 5px;
+    gap: 5px;
+  }
+  .else-footer .else-edition-desk-link {
+    font-size: 8px !important;
+    order: 2;
+  }
+  .else-celebration-toast {
+    font-size: 8px;
+    padding: 11px 13px;
+    bottom: 18px;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100vw - 26px);
+  }
+  .else-celebration-toast > span {
+    font-size: 17px;
+  }
+  .else-result .else-postcard-body {
+    padding-top: 17px;
+  }
+  .else-pressing-band {
+    gap: 7px;
+    margin-bottom: 13px;
+  }
+  .else-edition-chip {
+    font-size: 6px;
+    padding: 4px 6px;
+    letter-spacing: 0.3px;
+  }
+  .else-pressing-band > span:nth-child(2) {
+    font-size: 11px;
+  }
+  .else-proof-notice {
+    font-size: 6px !important;
+    padding: 9px 10px;
+    line-height: 1.9 !important;
+  }
+  .else-japanese-title {
+    font-size: 21px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-block: 7px 11px;
+  }
+  .else-copy-certificate {
+    gap: 12px;
+    padding: 13px 11px;
+    margin-top: 20px;
+  }
+  .else-certificate-seal {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    outline-offset: -4px;
+  }
+  .edition-japan .else-certificate-seal {
+    width: 38px;
+    height: 47px;
+    font-size: 21px;
+  }
+  .edition-singular .else-certificate-seal {
+    font-size: 17px;
+  }
+  .else-copy-certificate > div {
+    gap: 6px;
+  }
+  .else-copy-certificate > div > span {
+    font-size: 5px;
+    letter-spacing: 0.2px;
+    line-height: 1.7;
+  }
+  .else-copy-certificate > div > strong {
+    font-size: 18px;
+    letter-spacing: -0.4px;
+  }
+  .else-copy-certificate > div > small {
+    font-size: 5px;
+    letter-spacing: 0;
+  }
+  .else-copy-certificate > button {
+    width: 29px;
+    height: 29px;
+    padding: 6px;
+  }
+  .else-copy-certificate > button > svg {
+    width: 14px;
+  }
+  .else-card-edition {
+    font-size: 5px !important;
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+  .else-card-edition > i {
+    height: 4px;
+    width: 4px;
+  }
+  .else-archive-toolbar .else-finish-filter {
+    max-width: none;
+    width: 100%;
+    font-size: 8px;
+  }
+  .else-desk-intro {
+    padding: 25px 19px 20px;
+  }
+  .else-desk-intro h2 {
+    font-size: 49px;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin: 17px 0 21px;
+  }
+  .else-desk-intro > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .else-desk-passport {
+    font-size: 5px;
+    gap: 12px;
+    letter-spacing: 0.3px;
+    line-height: 1.8;
+    padding-top: 15px;
+    margin-top: 20px;
+  }
+  .else-exhibition-picker {
+    padding: 17px 19px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+  }
+  .else-exhibition-picker > label {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+  .else-exhibition-picker > select {
+    font-size: 9px;
+    padding: 10px 8px;
+  }
+  .else-exhibition-picker > p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .else-edition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 19px 18px 24px;
+  }
+  .else-finish-description {
+    padding: 14px 10px 11px;
+  }
+  .else-finish-description h3 {
+    font-size: 23px;
+    letter-spacing: -0.7px;
+    line-height: 1.06;
+    min-height: 48px;
+    margin-bottom: 11px;
+  }
+  .else-finish-description h3[lang="ja"] {
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+  .else-finish-description > p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+  }
+  .else-finish-facts {
+    font-size: 5px;
+    letter-spacing: 0.2px;
+    gap: 6px;
+    line-height: 1.8;
+    padding-top: 11px;
+    margin-bottom: 13px;
+  }
+  .else-finish-description > button {
+    font-size: 6px;
+    padding: 9px 7px;
+    gap: 4px;
+    min-height: 34px;
+  }
+  .else-finish-description > button > svg {
+    width: 12px;
+  }
+  .else-finish-picture > .else-edition-chip {
+    font-size: 5px;
+    left: 7px;
+    bottom: 7px;
+    padding: 4px 5px;
+    letter-spacing: 0.15px;
+  }
+  .else-edition-fineprint {
+    padding: 22px 19px 25px;
+    gap: 10px;
+  }
+  .else-edition-fineprint strong {
+    font-size: 22px;
+  }
+  .else-edition-fineprint p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .else-edition-fineprint > svg {
+    width: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .else-conditions-group > .else-conditions {
+    font-size: 4px;
+    max-width: 112px;
+    gap: 5px;
+  }
+  .else-party-button {
+    font-size: 5px !important;
+    gap: 4px;
+    padding: 5px 6px;
+  }
+  .else-effects-controls {
+    gap: 6px;
+  }
+  .else-effects-toggle {
+    font-size: 4px !important;
+    gap: 3px;
+  }
+  .else-effects-toggle > span {
+    max-width: 35px;
+  }
+  .else-atmosphere-controls > span {
+    font-size: 4px;
+    padding-inline: 2px;
+  }
+  .else-atmosphere-controls > button {
+    font-size: 7px;
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .else-edition-grid {
+    gap: 9px;
+    padding-inline: 13px;
+  }
+  .else-finish-description h3 {
+    font-size: 21px;
+    min-height: 46px;
+  }
+  .else-finish-description > p {
+    font-size: 11px;
+  }
+  .else-finish-description > button {
+    font-size: 5px;
+    padding-inline: 6px;
+  }
+  .else-finish-facts {
+    font-size: 4px;
+  }
+  .else-finish-picture > .else-edition-chip {
+    font-size: 4px;
+    left: 5px;
+  }
+  .else-pressing-band > span:nth-child(2) {
+    font-size: 10px;
+  }
+  .else-edition-chip {
+    font-size: 5px;
+    padding-inline: 5px;
+  }
+  .else-copy-certificate {
+    gap: 9px;
+    padding: 12px 9px;
+  }
+  .else-copy-certificate > div > strong {
+    font-size: 17px;
+  }
+  .else-copy-certificate > button {
+    width: 26px;
+    height: 26px;
+  }
+  .else-certificate-seal {
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+  .else-desk-intro h2 {
+    font-size: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .else-app,
+  .else-app *,
+  .else-app *:before,
+  .else-app *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.else-app[data-effects="paused"] .else-copy-certificate:before {
+  animation-play-state: paused !important;
+}

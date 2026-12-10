@@ -1,0 +1,19 @@
+node_modules
+dist
+.vite
+.DS_Store
+test-results
+playwright-report
+*.local
+
+.env
+.env.*
+*.tsbuildinfo
+
+# Local deployment metadata, research copies, and superseded captures.
+.vercel/
+/design/skills/
+/screenshots/elsewhere-*.png
+!/screenshots/elsewhere-detail-*.png
+!/screenshots/elsewhere-final-receipt*.png
+!/screenshots/elsewhere-all-72.png
