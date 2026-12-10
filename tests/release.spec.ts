@@ -161,3 +161,44 @@ test("the final receipt unlocks only on catalogue completion and downloads as a 
   await page.getByRole("button", { name: "Your collection" }).click();
   await expect(save).toBeVisible();
 });
+
+test.describe("link previews", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("shares a public card and canonical URL without JavaScript", async ({
+    page,
+    request,
+  }) => {
+    const publicUrl = "https://elsewhere-machine.vercel.app/";
+    const card = new URL("elsewhere-share.jpg", publicUrl);
+    await page.goto("/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      publicUrl,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      publicUrl,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      card.href,
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      card.href,
+    );
+    const image = await request.get(card.pathname);
+    expect(image.ok()).toBe(true);
+    expect(image.headers()["content-type"]).toContain("image/jpeg");
+    expect((await image.body()).subarray(0, 3).toString("hex")).toBe("ffd8ff");
+    const robots = await request.get("/robots.txt");
+    expect(await robots.text()).toContain(`Sitemap: ${publicUrl}sitemap.xml`);
+    const sitemap = await request.get("/sitemap.xml");
+    expect(await sitemap.text()).toContain(`<loc>${publicUrl}</loc>`);
+  });
+});
