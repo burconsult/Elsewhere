@@ -1216,3 +1216,56 @@ export function chooseWorld(
     Math.min(available.length - 1, Math.floor(random() * available.length))
   ];
 }
+
+/** Shuffle across cabinets without giving up an undiscovered specimen for variety. */
+function undiscoveredFirst(
+  pool: readonly World[],
+  collected: readonly string[],
+) {
+  const unseen = pool.filter((w) => !collected.includes(w.id));
+  return unseen.length ? unseen : pool;
+}
+export function shuffleCabinet(
+  pool: readonly World[],
+  collected: readonly string[],
+  previous = "",
+  random = Math.random,
+) {
+  const cabinets = [
+    ...new Set(undiscoveredFirst(pool, collected).map((w) => w.department)),
+  ];
+  const others = cabinets.filter((id) => id !== previous);
+  const choices = others.length ? others : cabinets;
+  return choices[
+    Math.min(choices.length - 1, Math.floor(random() * choices.length))
+  ];
+}
+export function chooseShuffledWorld(
+  pool: readonly World[],
+  collected: readonly string[],
+  shelf: string | null,
+  last = "",
+  random = Math.random,
+) {
+  const eligible = undiscoveredFirst(pool, collected);
+  const displayed = eligible.filter((w) => w.department === shelf);
+  if (
+    displayed.length > 1 ||
+    (displayed.length === 1 &&
+      (displayed[0].id !== last || eligible.length === 1))
+  ) {
+    return chooseWorld(displayed, collected, last, random);
+  }
+  const department = shuffleCabinet(
+    eligible,
+    collected,
+    worldById.get(last)?.department,
+    random,
+  );
+  return chooseWorld(
+    eligible.filter((w) => w.department === department),
+    collected,
+    last,
+    random,
+  );
+}

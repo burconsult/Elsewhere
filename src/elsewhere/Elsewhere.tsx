@@ -33,9 +33,11 @@ import "@fontsource-variable/fraunces";
 import "@fontsource/space-mono/400.css";
 import "@fontsource/space-mono/700.css";
 import {
+  chooseShuffledWorld,
   chooseWorld,
   departments,
   getPool,
+  shuffleCabinet,
   TOTAL,
   worldById,
   worlds,
@@ -346,7 +348,10 @@ export default function Elsewhere() {
   }
   function insertCoin(index: number, source: "drag" | "tap" | "key") {
     if (phaseRef.current !== "idle" || panel) return;
-    const next = chooseWorld(pool, collected, last.current);
+    const next =
+      cabinet === "all"
+        ? chooseShuffledWorld(pool, collected, shelf, last.current)
+        : chooseWorld(pool, collected, last.current);
     if (!next) return;
     reserved.current = next;
     setShelf(next.department);
@@ -358,7 +363,7 @@ export default function Elsewhere() {
     if (lever && source === "key") {
       lever.focus({ preventScroll: true });
       lever.scrollIntoView({ block: "nearest" });
-    } else if (lever && source === "tap") {
+    } else if (lever) {
       const r = lever.getBoundingClientRect();
       if (r.bottom > innerHeight - 34 || r.top < 0)
         lever.scrollIntoView({
@@ -401,8 +406,27 @@ export default function Elsewhere() {
       audio.current.play("landing", atmosphere, editionOf(pressing.copy).rank);
       pullMotion.current = 0;
       goPhase("tray");
-      if (keyboard && document.activeElement === anchors.current.lever)
-        anchors.current.pickup?.focus();
+      const lever = anchors.current.lever;
+      const tray = anchors.current.pickup;
+      if (keyboard && document.activeElement === lever) tray?.focus();
+      else if (
+        matchMedia("(max-width: 900px) and (orientation: portrait)").matches &&
+        lever &&
+        tray
+      ) {
+        const handle = lever.getBoundingClientRect();
+        const pickup = tray.getBoundingClientRect();
+        // Guide a phone user who is still at the lever, without stealing their scroll.
+        if (
+          handle.bottom > 0 &&
+          handle.top < innerHeight &&
+          pickup.bottom + 24 > innerHeight
+        )
+          tray.scrollIntoView({
+            block: "center",
+            behavior: reduced ? "instant" : "smooth",
+          });
+      }
     }, vendingTiming(reduced).land);
   }
   function pickup() {
@@ -411,6 +435,11 @@ export default function Elsewhere() {
     setCopy(vend.copy);
     setDownloaded(false);
     setVend(null);
+    setCabinet("all");
+    setShelf(
+      shuffleCabinet(getPool(mode, "all"), collected, vend.world.department) ??
+        null,
+    );
     goPhase("idle");
     audio.current.prime();
     audio.current.play("pickup", atmosphere);
@@ -424,7 +453,7 @@ export default function Elsewhere() {
   }
   function browseCabinet(direction: number) {
     const next =
-      (Math.max(0, cabinetIndex) + direction + departments.length) %
+      (activeDepartment.number - 1 + direction + departments.length) %
       departments.length;
     changeCabinet(departments[next].id);
   }
@@ -711,7 +740,7 @@ export default function Elsewhere() {
               <ChevronLeft size={17} />
             </button>
             <label>
-              <span>CURRENT CABINET</span>
+              <span>NEXT DRAW</span>
               <select
                 aria-label="Choose a cabinet"
                 value={cabinet}
@@ -720,7 +749,7 @@ export default function Elsewhere() {
                   dispensing || phase === "credited" || phase === "tray"
                 }
               >
-                <option value="all">All 72 · Let fate do its thing</option>
+                <option value="all">Shuffle · All 72 specimens</option>
                 {departments.map((d) => (
                   <option key={d.id} value={d.id}>
                     {String(d.number).padStart(2, "0")} · {d.name}
@@ -736,9 +765,7 @@ export default function Elsewhere() {
               <ChevronRight size={17} />
             </button>
             <span className="else-cabinet-count">
-              {cabinet === "all"
-                ? "∞"
-                : `${String(activeDepartment.number).padStart(2, "0")}/12`}
+              {cabinet === "all" ? "∞" : "1 DRAW"}
             </span>
           </div>
         </section>
@@ -984,7 +1011,6 @@ export default function Elsewhere() {
                 reserved.current = null;
                 setVend(null);
                 goPhase("idle");
-                setShelf(null);
               }}
               onClose={() => setPanel(null)}
             />

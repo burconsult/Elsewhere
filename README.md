@@ -14,7 +14,7 @@ There’s a vending machine at the far end of an ordinary Tuesday. It takes no m
 2. **Pull the lever.** Watch one of the **72 hand-built 3D miniatures** leave its shelf, rattle down the chute, and land in the collection tray.
 3. **Pick it up.** Turn it around, make gravity reconsider, or take home a postcard. Find all 72 and the machine will issue **Form Ø–72**, your printable permission to go nowhere.
 
-There are **12 cabinets** and four kinds of weather: **Day**, **Dark**, **Haze**, and **WTF**. The edition desk lets you inspect all six finishes without having to find them first. No one should have to win permission to look at a porcelain lighthouse.
+There are **12 cabinets**. Choose one for your next draw, or let the machine shuffle them while looking for things you haven’t found. There are also four kinds of weather: **Day**, **Dark**, **Haze**, and **WTF**. The edition desk lets you inspect all six finishes without having to find them first. No one should have to win permission to look at a porcelain lighthouse.
 
 [Browse the 72-specimen register](./screenshots/elsewhere-all-72.png) · [Inspect the porcelain pressing](./screenshots/elsewhere-detail-japan.png) · [See the final receipt](./screenshots/elsewhere-final-receipt.png)
 

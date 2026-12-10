@@ -47,23 +47,29 @@ test("real mouse and touch gestures move an actual shelf specimen to the collect
   let touch: CDPSession | undefined;
   if (isMobile) {
     touch = await page.context().newCDPSession(page);
-    const bottom = await page.evaluate(() => innerHeight - 10);
+    const above = (await center(slot(page))).y < start.y;
+    const edge = above ? 10 : await page.evaluate(() => innerHeight - 10);
     await touch.send("Input.dispatchTouchEvent", {
       type: "touchStart",
       touchPoints: [{ ...start, id: 1 }],
     });
     await touch.send("Input.dispatchTouchEvent", {
       type: "touchMove",
-      touchPoints: [{ x: start.x + 28, y: start.y + 28, id: 1 }],
+      touchPoints: [
+        { x: start.x + 28, y: start.y + (above ? -28 : 28), id: 1 },
+      ],
     });
     await expect(page.locator(".else-flying-token")).toBeVisible();
     await touch.send("Input.dispatchTouchEvent", {
       type: "touchMove",
-      touchPoints: [{ x: start.x + 65, y: bottom, id: 1 }],
+      touchPoints: [{ x: start.x + 65, y: edge, id: 1 }],
     });
     await expect
-      .poll(async () => (await center(slot(page))).y)
-      .toBeLessThan(bottom - 90);
+      .poll(async () => {
+        const y = (await center(slot(page))).y;
+        return above ? y - edge : edge - y;
+      })
+      .toBeGreaterThan(90);
     await touch.send("Input.dispatchTouchEvent", {
       type: "touchMove",
       touchPoints: [{ ...(await center(slot(page))), id: 1 }],
@@ -87,6 +93,7 @@ test("real mouse and touch gestures move an actual shelf specimen to the collect
   await expect(
     page.getByRole("button", { name: "Your collection" }),
   ).toContainText("00/72");
+  await lever(page).scrollIntoViewIfNeeded();
   const grip = await center(lever(page));
   if (touch) {
     await touch.send("Input.dispatchTouchEvent", {

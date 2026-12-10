@@ -101,13 +101,19 @@ test("all 72 destinations dispense uniquely and complete all twelve cabinets", a
   await page.clock.install();
   const names = new Set<string>();
   await page.getByRole("button", { name: "Turn sound off" }).click();
+  let lastCabinet = "";
   for (let i = 0; i < total; i++) {
     await startVend(page);
     await page.clock.fastForward(700);
     await page.getByRole("button", { name: collect, exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    names.add((await dialog.getByRole("heading").textContent())!);
+    const name = (await dialog.getByRole("heading").textContent())!;
+    const cabinet = worlds.find((w) => w.name === name)!.department;
+    if (worlds.some((w) => !names.has(w.name) && w.department !== lastCabinet))
+      expect(cabinet, `draw ${i + 1}`).not.toBe(lastCabinet);
+    names.add(name);
+    lastCabinet = cabinet;
     if (i < total - 1) await page.keyboard.press("Escape");
   }
   expect(names.size).toBe(total);
@@ -119,7 +125,7 @@ test("all 72 destinations dispense uniquely and complete all twelve cabinets", a
   );
 });
 
-test("moods and cabinet selections filter the actual dispensing pool", async ({
+test("a one-draw cabinet choice returns to shuffle without losing the mood", async ({
   page,
 }) => {
   await page.getByLabel("Choose a cabinet").selectOption("familiar");
@@ -132,6 +138,26 @@ test("moods and cabinet selections filter the actual dispensing pool", async ({
     /island|cabin|lake/,
   );
   await page.keyboard.press("Escape");
+  await expect(page.getByLabel("Choose a cabinet")).toHaveValue("all");
+  await expect(
+    page.getByRole("button", { name: "Somewhere quiet" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".else-machine-caption")).not.toContainText(
+    "THE FAMILIAR UNREAL",
+  );
+  const nextCaption = await page.locator(".else-machine-caption").textContent();
+  await startVend(page);
+  await expect(page.locator(".else-machine-caption")).toHaveText(nextCaption!);
+  await page.getByRole("button", { name: collect, exact: true }).click();
+  const nextName = await page
+    .getByRole("dialog")
+    .getByRole("heading")
+    .textContent();
+  const next = worlds.find((w) => w.name === nextName)!;
+  expect(next.category).toBe("quiet");
+  expect(next.department).not.toBe("familiar");
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Choose a cabinet").selectOption("familiar");
   await page.getByRole("button", { name: "Next cabinet", exact: true }).click();
   await expect(page.getByLabel("Choose a cabinet")).toHaveValue("cosmic");
   await expect(page.locator(".else-machine-caption")).toContainText(
@@ -158,6 +184,53 @@ test("moods and cabinet selections filter the actual dispensing pool", async ({
     .getByRole("button", { name: "Try a different kind of strange" })
     .click();
   await expect(page.getByRole("button", { name: insert })).toBeEnabled();
+});
+
+test("portrait fills the viewport width and keeps machine controls inside the stage", async ({
+  page,
+}) => {
+  await expect(page.locator(".else-machine-canvas canvas")).toBeVisible();
+  for (const viewport of [
+    { width: 320, height: 650 },
+    { width: 393, height: 852 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect(page.locator(".else-sticker")).toBeHidden();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const shell = document
+            .querySelector(".else-machine-shell")!
+            .getBoundingClientRect();
+          const targets = [
+            ...document.querySelectorAll<HTMLElement>(".else-machine-target"),
+          ];
+          const [slot, lever, pickup] = targets.map((t) =>
+            t.getBoundingClientRect(),
+          );
+          return (
+            Math.abs(shell.width - innerWidth) < 1 &&
+            shell.top >= 0 &&
+            shell.top < Math.max(180, innerHeight * 0.3) &&
+            shell.height >= Math.min(innerWidth * 1.48, innerHeight - 172) &&
+            targets.every((t) => t.style.left && t.style.top) &&
+            [slot, lever, pickup].every(
+              (r) =>
+                r.left >= 0 &&
+                r.right <= innerWidth &&
+                r.top >= shell.top &&
+                r.bottom <= shell.bottom,
+            ) &&
+            lever.left - pickup.left >= innerWidth * 0.21 &&
+            document.documentElement.scrollWidth <= innerWidth
+          );
+        }),
+      )
+      .toBe(true);
+  }
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator(".else-sticker")).toBeVisible();
 });
 
 test("all four atmospheres change the page, stay responsive, and persist", async ({

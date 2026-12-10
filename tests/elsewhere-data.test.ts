@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  chooseShuffledWorld,
   chooseWorld,
   departments,
   getPool,
+  shuffleCabinet,
   TOTAL,
   worlds,
 } from "../src/elsewhere/worlds.ts";
@@ -62,4 +64,39 @@ test("the original six IDs remain valid for existing collections", () => {
     worlds.slice(0, 6).map((w) => w.id),
     ["island", "saturn", "cabin", "moon", "garden", "lake"],
   );
+});
+
+test("a shuffle explores different cabinets without losing unseen specimens or the mood", () => {
+  for (const mood of ["anything", "quiet", "strange"] as const) {
+    const pool = getPool(mood, "all"),
+      collected: string[] = [];
+    let last = "",
+      shelf: string | null = null;
+    for (let i = 0; i <= pool.length; i++) {
+      const previous = worlds.find((w) => w.id === last)?.department;
+      const pick = chooseShuffledWorld(pool, collected, shelf, last, () => 0)!;
+      if (shelf) assert.equal(pick.department, shelf);
+      if (
+        pool.some((w) => !collected.includes(w.id) && w.department !== previous)
+      )
+        assert.notEqual(pick.department, previous);
+      if (i < pool.length) assert.ok(!collected.includes(pick.id));
+      assert.notEqual(pick.id, last);
+      last = pick.id;
+      collected.push(pick.id);
+      shelf = shuffleCabinet(pool, collected, pick.department, () => 0) ?? null;
+    }
+  }
+});
+
+test("the last unseen piece takes priority over an already completed displayed cabinet", () => {
+  const lastUnseen = worlds[1];
+  const found = worlds.filter((w) => w !== lastUnseen).map((w) => w.id);
+  assert.equal(shuffleCabinet(worlds, found, "familiar"), "familiar");
+  assert.equal(
+    chooseShuffledWorld(worlds, found, "cosmic", "island")?.id,
+    lastUnseen.id,
+  );
+  assert.equal(shuffleCabinet([], []), undefined);
+  assert.equal(chooseShuffledWorld([], [], null), undefined);
 });

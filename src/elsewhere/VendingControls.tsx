@@ -274,7 +274,7 @@ export function MachineControls({
         <span className="else-slot-reticle" aria-hidden="true" />
         <span className="else-target-label" aria-hidden="true">
           {phase === "credited" ? <Check size={11} /> : <CircleDot size={11} />}{" "}
-          {phase === "credited" ? "ACCEPTED" : "COIN SLOT"}
+          {phase === "credited" ? "ACCEPTED" : "INSERT COIN"}
         </span>
       </button>
       <button

@@ -547,3 +547,94 @@
     padding-inline: 17px;
   }
 }
+
+/* Portrait is for the cabinet; keep the console outside of the canvas. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .else-main {
+    display: flex;
+    flex-direction: column;
+    reading-flow: flex-visual;
+    min-height: 0;
+    padding-bottom: 14px;
+  }
+  .else-header {
+    height: 72px;
+  }
+  .else-atmosphere-bar {
+    min-height: 0;
+    padding-top: 10px;
+    gap: 7px;
+  }
+  .else-copy {
+    display: contents;
+  }
+  .else-overline {
+    order: 2;
+  }
+  .else-copy h1 {
+    order: 3;
+  }
+  .else-intro {
+    order: 4;
+  }
+  .else-controls {
+    order: 1;
+    margin-block-start: 16px;
+  }
+  .else-machine-stage {
+    order: 0;
+    align-self: center;
+    width: 100vw;
+    min-height: 0;
+    margin: 12px 0 0;
+  }
+  .else-copy-bottom {
+    order: 5;
+  }
+  .else-machine-caption,
+  .else-machine-under,
+  .else-cabinet-deck {
+    position: static;
+    margin-inline: clamp(16px, 5vw, 36px);
+  }
+  .else-machine-caption {
+    margin-block: 4px 0;
+    font-size: 8px;
+  }
+  .else-machine-under {
+    margin-block: 0 9px;
+    min-height: 18px;
+  }
+  .else-machine-under > span {
+    font-size: 8px;
+    max-width: none;
+  }
+  .else-machine-index,
+  .else-sticker {
+    display: none;
+  }
+  .else-machine-shell {
+    height: clamp(360px, min(calc(100svh - 168px), 158vw), 1100px);
+    margin: 0;
+  }
+  .else-cabinet-deck {
+    padding: 4px;
+  }
+  .else-cabinet-deck > button {
+    width: 44px;
+    height: 44px;
+  }
+  .else-cabinet-deck select {
+    min-height: 24px;
+    font-size: 10px;
+  }
+  .else-cabinet-deck > label > span {
+    font-size: 7px;
+    margin-bottom: 0;
+  }
+  .else-lever-target > .else-target-label {
+    left: 50%;
+    top: 1px;
+    translate: -72% -50%;
+  }
+}

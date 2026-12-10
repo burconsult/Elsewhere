@@ -32,10 +32,12 @@ The enamel crown has no exposed bolts or decorative studs. Small slotted screws 
 
 Shelf mounts, the tray landing, and edition plinths use each model’s actual lowest point. The archive and postcard viewer share light and shadow staging; each non-studio finish has its own fitted plinth. The original six retain their silhouettes, now with details like a glazed lighthouse lantern, thin Saturn rings, lunar craters, cabin window muntins, garden leaves, and rowboat seats.
 
+On phone and tablet portrait screens, the cabinet leads the page and uses the full width. The round badge and long floor shadow are omitted; the cabinet keeps its contact shadow, and the larger console buttons and projected controls remain within reach.
+
 Reference captures: [cabinet](./screenshots/elsewhere-detail-day.png), [landed specimen](./screenshots/elsewhere-detail-landing.png), [320px tray](./screenshots/elsewhere-detail-phone-tray.png), and [Japanese porcelain pressing](./screenshots/elsewhere-detail-japan.png).
 
 ## Collecting and inspecting
-Cabinet selection restocks all six display miniatures and filters dispensing. Mood selection narrows it further. Uncollected specimens are always selected before repeats; empty mood pools are clearly explained and recoverable. Once a pool is exhausted, immediate repeats are avoided where possible.
+Choosing a cabinet restocks its six display miniatures for one draw. After pickup, shuffle restocks a different cabinet when possible, preserving the selected mood. Shuffle prefers cabinets with unseen specimens and keeps the displayed stock stable when the next coin goes in. When only one eligible cabinet remains, uncollected pieces take priority over variety. Empty mood pools are explained and recoverable. Once a pool is exhausted, immediate repeats are avoided where possible.
 
 The cabinet of curiosities has real 3D thumbnails, search, department filters, found/all/favorites views, progressive loading, completion progress, safe reset confirmation and a portable JSON passport. Existing six-place collections migrate without losing progress. Export/import is local and validated; no file is uploaded. Exports include favorites. The archive footer’s collapsed **Catalogue maintenance** section contains the reset, which clears copies, favorites, and numbered local runs but preserves atmosphere, sound, and FX. Resetting never deletes a downloaded passport or affects another browser.
 
@@ -53,8 +55,8 @@ Postcards can be dragged or turned with keyboard-accessible buttons, paused, or 
 - Contrast-audited themes, Escape/backdrop/close behavior, focus trapping/restoration, inert backgrounds, active-state semantics, live dispense status and responsive phone layouts.
 
 ## Validation
-- 48 Elsewhere browser checks: 24 scenarios in desktop and mobile Chromium, including actually collecting all 72 without repeats, all modes, cabinet restocking, favorites, passports, PNG dimensions, legacy migration, system preference, all 72 model bounds, shelf contact and Japanese edition feet, no-WebGL behavior, Axe audits, real touch and mouse drag gestures, keyboard vending, returned credit, persisted audio controls, and social cards without JavaScript.
-- 16 collection and edition data checks: probability intervals, all local caps, best-copy retention, provenance round-trips, legacy migration, rejected unowned proofs and fork conflicts, plus unique identities/stories, twelve complete cabinets, exhaustive pool reachability, no repeats, edge cases, original ID preservation.
+- 50 Elsewhere browser checks: 25 scenarios in desktop and mobile Chromium, including actually collecting all 72 without repeats, all modes, portrait-first framing, cabinet shuffling, favorites, passports, PNG dimensions, legacy migration, system preference, all 72 model bounds, shelf contact and Japanese edition feet, no-WebGL behavior, Axe audits, real touch and mouse drag gestures, keyboard vending, returned credit, persisted audio controls, and social cards without JavaScript.
+- 18 collection and edition data checks: probability intervals, all local caps, best-copy retention, provenance round-trips, legacy migration, rejected unowned proofs and fork conflicts, plus unique identities/stories, twelve complete cabinets, exhaustive pool reachability, no repeats, edge cases, original ID preservation.
 - Production smoke checks in desktop Chromium and 320px Chromium and WebKit: four atmospheres, actual release and pickup, inspection and six finish previews, postcard download, and receipt unlock at 72. The receipt PNG renders to a single 8 × 10-inch print page.
 - Production build: `npm run build`.
 - Browser checks: `npm run test:e2e -- --workers=2`.

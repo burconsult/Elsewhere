@@ -190,7 +190,6 @@ export default function Machine({
     }
     const element = host.current;
     element.appendChild(renderer.domElement);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -827,21 +826,65 @@ export default function Machine({
     const projected = new THREE.Vector3();
     let viewWidth = 0,
       viewHeight = 0;
+    const phonePortrait = matchMedia(
+      "(max-width: 900px) and (orientation: portrait)",
+    );
+    // Fit the actual cabinet envelope, never the oversized plane that catches its shadow.
+    const axisUp = new THREE.Vector3(0, 1, 0);
+    const framing = [
+      [-1.66, 1.66, 2.1, 2.98, -1.08, 1.19], // rolled marquee
+      [-1.61, 1.66, -3.03, 2.13, -1.07, 1.55], // body and feet
+      [-1.15, 1.15, -2.57, -2.36, 1.24, 2.16], // collection lip
+      [1.84, 2.26, -2.03, -0.12, 0.22, 0.85], // lever and grip
+    ].flatMap(([left, right, bottom, top, back, front]) =>
+      [left, right].flatMap((x) =>
+        [bottom, top].flatMap((y) =>
+          [back, front].map((z) =>
+            new THREE.Vector3(x, y, z).applyAxisAngle(axisUp, 0.065),
+          ),
+        ),
+      ),
+    );
     function resize() {
       const { width, height } = element.getBoundingClientRect();
       if (!width || !height) return;
       viewWidth = width;
       viewHeight = height;
+      const fullBleed = phonePortrait.matches;
+      const ratio = Math.min(devicePixelRatio, fullBleed ? 1.35 : 1.7);
+      if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      const portrait = width / height < 0.83;
+      camera.zoom = 1;
+      camera.clearViewOffset();
+      ground.visible = !fullBleed;
+      const narrow = width / height < 0.83;
       camera.position.set(
-        portrait ? 4.4 : 5.8,
-        portrait ? 2.12 : 3.32,
-        portrait ? 12.1 : 11.65,
+        narrow ? 4.4 : 5.8,
+        narrow ? 2.12 : 3.32,
+        narrow ? 12.1 : 11.65,
       );
       camera.lookAt(0.18, -0.07, 0.13);
+      if (fullBleed) {
+        camera.updateMatrixWorld();
+        const bounds = new THREE.Box2();
+        const corner = new THREE.Vector2();
+        for (const point of framing) {
+          projected.copy(point).project(camera);
+          bounds.expandByPoint(corner.set(projected.x, projected.y));
+        }
+        const size = bounds.getSize(new THREE.Vector2());
+        const center = bounds.getCenter(new THREE.Vector2());
+        camera.zoom = Math.min((2 - 0.18) / size.x, (2 - 0.14) / size.y);
+        camera.setViewOffset(
+          width,
+          height,
+          (center.x * camera.zoom * width) / 2,
+          (-center.y * camera.zoom * height) / 2 + 6,
+          width,
+          height,
+        );
+      }
       render();
     }
     function project(node: THREE.Object3D, name: keyof MachineAnchors) {
@@ -1190,6 +1233,7 @@ export default function Machine({
     document.addEventListener("visibilitychange", visibility);
     const observer = new ResizeObserver(resize);
     observer.observe(element);
+    phonePortrait.addEventListener("change", resize);
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) wake();
@@ -1209,6 +1253,7 @@ export default function Machine({
       wakeLever.current = null;
       renderer.domElement.removeEventListener("webglcontextlost", lost);
       observer.disconnect();
+      phonePortrait.removeEventListener("change", resize);
       intersection.disconnect();
       document.removeEventListener("visibilitychange", visibility);
       renderer.domElement.removeEventListener("pointerdown", down);
